@@ -18,7 +18,7 @@ Le dépôt privé est accessible à l’adresse <https://github.com/yassinelalao
 | `ebankbot` | Agent Spring AI, client MCP et adaptateurs Telegram/Discord | 8058 |
 | `frontend/` | Interface Angular | 4200 |
 
-Java 21, Spring Boot 3.5.10, Spring Cloud 2025.0.3 et Spring AI 1.1.2 sont utilisés. Les comptes ont un identifiant UUID et une date de création générés côté service.
+Java 21, Spring Boot 3.5.10, Spring Cloud 2025.0.3 et Spring AI 1.1.6 sont utilisés. Le chatbot emploie le client MCP WebFlux (SDK MCP Java 0.18.2) afin d’assurer l’initialisation Streamable HTTP avec les deux serveurs. Les comptes ont un identifiant UUID et une date de création générés côté service.
 
 ## Démarrer le projet
 
@@ -64,4 +64,4 @@ Le chatbot demande `OPENAI_API_KEY`. Le nom du modèle est configurable via `OPE
 
 ## Validation actuelle
 
-Le projet Maven contient six modules Spring Boot et le frontend Angular. Les modules Java et le build Angular ont compilé. Une validation intégrée vérifie les endpoints REST directs, le routage Gateway, les données initiales, Eureka, Config Server, OpenFeign et les outils MCP. L’appel du modèle OpenAI ne peut être validé sans la clé fournie par l’utilisateur.
+Le projet Maven contient six modules Spring Boot et le frontend Angular. Les modules Java et le build Angular ont compilé. Une validation intégrée vérifie les endpoints REST directs, le routage Gateway, les données initiales, Eureka, Config Server, OpenFeign et les outils MCP. Le démarrage simultané de Discovery, Config, Customer, EBank et du chatbot a été confirmé avec les cinq endpoints de santé à `UP`; les deux clients MCP ont terminé leur initialisation. L’appel du modèle OpenAI ne peut pas être validé tant que la clé fournie par l’utilisateur n’est pas configurée.
