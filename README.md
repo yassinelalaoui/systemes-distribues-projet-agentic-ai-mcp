@@ -66,4 +66,4 @@ Pour obtenir une réponse du modèle, configurez `OPENAI_API_KEY` dans l’envir
 
 La compilation Maven des six applications Spring Boot et la compilation de l’interface Angular ont réussi. Lors de l’essai intégré, Discovery, Config, Customer, EBank et EBankBot ont démarré ensemble; leurs cinq contrôles de santé ont répondu `UP`, et les deux clients MCP ont terminé leur initialisation.
 
-Les routes REST, le routage Gateway, les données initiales, Eureka, Config Server, OpenFeign et les outils MCP ont également été vérifiés. Les tests automatisés ont été sautés pendant la compilation. La réponse réelle du modèle OpenAI reste à vérifier après configuration d’une clé dans l’environnement local; le démarrage et l’initialisation MCP ont, eux, été confirmés sans cette clé.
+Les routes REST, le routage Gateway, les données initiales, Eureka, Config Server, OpenFeign et les outils MCP ont également été vérifiés. Les tests automatisés ont été sautés pendant la compilation. Le démarrage et l’initialisation MCP sont confirmés. Lors du dernier essai de conversation, l’API a renvoyé `429 credit_balance_exhausted`; aucune réponse du modèle n’a été reçue.
