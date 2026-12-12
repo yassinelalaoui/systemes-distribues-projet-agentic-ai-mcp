@@ -2,10 +2,6 @@
 
 Ce projet réunit deux parties qui se complètent : des services Spring pour gérer des clients et des comptes bancaires, puis un agent conversationnel capable d’interroger ces services. Une petite interface Angular permet de parcourir les données et d’essayer le chat.
 
-## Dépôt GitHub
-
-Le code est hébergé dans le dépôt privé [systemes-distribues-projet-agentic-ai-mcp](https://github.com/yassinelalaoui/systemes-distribues-projet-agentic-ai-mcp).
-
 ## Les services
 
 Chaque module a une responsabilité précise. Cette séparation permet de lancer les composants indépendamment et de suivre les échanges entre eux.
