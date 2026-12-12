@@ -39,3 +39,11 @@ management:
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
+
+integrations:
+  telegram:
+    enabled: ${TELEGRAM_BOT_ENABLED:false}
+    token: ${TELEGRAM_BOT_TOKEN:}
+  discord:
+    enabled: ${DISCORD_BOT_ENABLED:false}
+    token: ${DISCORD_BOT_TOKEN:}
