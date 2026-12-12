@@ -1,6 +1,8 @@
 package ma.glsid.ebank.bot.agent;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
+import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.tool.ToolCallbackProvider;
 import org.springframework.stereotype.Service;
 
@@ -15,14 +17,19 @@ public class EbankAgent {
 
     private final ChatClient chatClient;
 
-    public EbankAgent(ChatClient.Builder builder, ToolCallbackProvider tools) {
+    public EbankAgent(ChatClient.Builder builder, ToolCallbackProvider tools, ChatMemory chatMemory) {
         this.chatClient = builder
                 .defaultSystem(SYSTEM_PROMPT)
+                .defaultAdvisors(MessageChatMemoryAdvisor.builder(chatMemory).build())
                 .defaultToolCallbacks(tools)
                 .build();
     }
 
-    public String chat(String query) {
-        return chatClient.prompt().user(query).call().content();
+    public String chat(String query, String conversationId) {
+        return chatClient.prompt()
+                .user(query)
+                .advisors(advisors -> advisors.param(ChatMemory.CONVERSATION_ID, conversationId))
+                .call()
+                .content();
     }
 }

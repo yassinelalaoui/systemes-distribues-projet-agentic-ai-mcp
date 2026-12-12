@@ -17,6 +17,12 @@ spring:
   h2:
     console:
       enabled: true
+  ai:
+    mcp:
+      server:
+        protocol: STREAMABLE
+        name: customer-service
+        version: 1.0.0
 
 eureka:
   client:
@@ -32,3 +38,4 @@ management:
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
+

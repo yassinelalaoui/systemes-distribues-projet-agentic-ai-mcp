@@ -27,4 +27,4 @@ La clé du fournisseur IA, les jetons de bot et les autres secrets doivent être
 
 ## État du travail
 
-Le dépôt distant est initialisé et le premier commit de cadrage est publié. Le développement suit les trois transcriptions fournies et la consigne PDF; les fonctionnalités et leur validation seront décrites ici au fur et à mesure.
+Les six modules Maven compilent avec `mvn -DskipTests package`. Les services Customer et EBank contiennent les premières APIs REST/JPA et EBank communique avec Customer par OpenFeign. Le registre Eureka, le Config Server et la Gateway sont configurés. Les fonctions métier sont maintenant exposées en MCP Streamable HTTP; l’agent utilise le client MCP, une mémoire conversationnelle et un prompt système. Le travail continue avec la partie Angular, les connecteurs de messagerie et la validation des parcours.

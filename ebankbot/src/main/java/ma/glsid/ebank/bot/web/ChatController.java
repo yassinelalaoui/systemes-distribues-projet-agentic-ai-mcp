@@ -14,7 +14,8 @@ public class ChatController {
     }
 
     @GetMapping("/chat")
-    public String chat(@RequestParam(defaultValue = "Bonjour") String query) {
-        return agent.chat(query);
+    public String chat(@RequestParam(defaultValue = "Bonjour") String query,
+                       @RequestParam(defaultValue = "web-default") String conversationId) {
+        return agent.chat(query, conversationId);
     }
 }

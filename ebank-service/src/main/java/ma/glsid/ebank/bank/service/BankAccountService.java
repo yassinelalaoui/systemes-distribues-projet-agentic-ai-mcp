@@ -5,6 +5,8 @@ import ma.glsid.ebank.bank.client.CustomerRestClient;
 import ma.glsid.ebank.bank.domain.BankAccount;
 import ma.glsid.ebank.bank.repository.BankAccountRepository;
 import org.springframework.stereotype.Service;
+import org.springaicommunity.mcp.annotation.McpTool;
+import org.springaicommunity.mcp.annotation.McpToolParam;
 
 import java.util.List;
 
@@ -18,18 +20,22 @@ public class BankAccountService {
         this.customers = customers;
     }
 
+    @McpTool(name = "get_all_bank_accounts", description = "Retourne tous les comptes bancaires.")
     public List<BankAccount> findAll() { return repository.findAll(); }
 
-    public BankAccount findById(Long id) {
+    @McpTool(name = "get_bank_account_by_id", description = "Recherche un compte bancaire par son identifiant.")
+    public BankAccount findById(@McpToolParam(description = "Identifiant du compte", required = true) Long id) {
         return repository.findById(id).orElseThrow(() -> new BankAccountNotFoundException(id));
     }
 
-    public List<BankAccount> findByCustomerId(Long customerId) {
+    @McpTool(name = "get_accounts_for_customer", description = "Retourne les comptes d'un client après vérification de son existence.")
+    public List<BankAccount> findByCustomerId(@McpToolParam(description = "Identifiant du client", required = true) Long customerId) {
         customers.findCustomerById(customerId);
         return repository.findByCustomerId(customerId);
     }
 
-    public BankAccount save(BankAccount account) {
+    @McpTool(name = "create_bank_account", description = "Crée un compte bancaire pour un client existant.")
+    public BankAccount save(@McpToolParam(description = "Informations du compte à créer", required = true) BankAccount account) {
         customers.findCustomerById(account.getCustomerId());
         account.setId(null);
         return repository.save(account);
