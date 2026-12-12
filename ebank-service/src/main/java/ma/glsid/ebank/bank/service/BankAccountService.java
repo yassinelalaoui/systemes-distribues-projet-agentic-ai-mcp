@@ -9,6 +9,8 @@ import org.springaicommunity.mcp.annotation.McpTool;
 import org.springaicommunity.mcp.annotation.McpToolParam;
 
 import java.util.List;
+import java.time.Instant;
+import java.util.UUID;
 
 @Service
 public class BankAccountService {
@@ -24,7 +26,7 @@ public class BankAccountService {
     public List<BankAccount> findAll() { return repository.findAll(); }
 
     @McpTool(name = "get_bank_account_by_id", description = "Recherche un compte bancaire par son identifiant.")
-    public BankAccount findById(@McpToolParam(description = "Identifiant du compte", required = true) Long id) {
+    public BankAccount findById(@McpToolParam(description = "Identifiant du compte", required = true) String id) {
         return repository.findById(id).orElseThrow(() -> new BankAccountNotFoundException(id));
     }
 
@@ -37,7 +39,16 @@ public class BankAccountService {
     @McpTool(name = "create_bank_account", description = "Crée un compte bancaire pour un client existant.")
     public BankAccount save(@McpToolParam(description = "Informations du compte à créer", required = true) BankAccount account) {
         customers.findCustomerById(account.getCustomerId());
-        account.setId(null);
+        return persist(account);
+    }
+
+    public BankAccount saveSeed(BankAccount account) {
+        return persist(account);
+    }
+
+    private BankAccount persist(BankAccount account) {
+        account.setId(UUID.randomUUID().toString());
+        account.setCreatedAt(Instant.now());
         return repository.save(account);
     }
 }

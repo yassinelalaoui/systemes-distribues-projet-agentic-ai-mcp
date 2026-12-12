@@ -26,7 +26,7 @@ public class CustomerController {
     public List<Customer> findAll() { return customers.findAll(); }
 
     @GetMapping("/{id}")
-    public Customer findById(@PathVariable Long id) { return customers.findById(id); }
+    public Customer findById(@PathVariable("id") Long id) { return customers.findById(id); }
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)

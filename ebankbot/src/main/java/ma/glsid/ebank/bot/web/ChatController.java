@@ -17,14 +17,14 @@ public class ChatController {
     }
 
     @GetMapping("/chat")
-    public String chat(@RequestParam(defaultValue = "Bonjour") String query,
-                       @RequestParam(defaultValue = "web-default") String conversationId) {
+    public String chat(@RequestParam(name = "query", defaultValue = "Bonjour") String query,
+                       @RequestParam(name = "conversationId", defaultValue = "web-default") String conversationId) {
         return agent.chat(query, conversationId);
     }
 
     @GetMapping(value = "/chat/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
-    public Flux<ServerSentEvent<String>> stream(@RequestParam String query,
-                                                 @RequestParam(defaultValue = "web-default") String conversationId) {
+    public Flux<ServerSentEvent<String>> stream(@RequestParam(name = "query") String query,
+                                                 @RequestParam(name = "conversationId", defaultValue = "web-default") String conversationId) {
         return agent.stream(query, conversationId).map(text -> ServerSentEvent.builder(text).build());
     }
 }

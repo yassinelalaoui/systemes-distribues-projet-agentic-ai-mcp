@@ -29,13 +29,13 @@ public class BankAccountController {
     public List<BankAccount> findAll() { return accounts.findAll(); }
 
     @GetMapping("/{id}")
-    public BankAccountView findById(@PathVariable Long id) {
+    public BankAccountView findById(@PathVariable("id") String id) {
         BankAccount account = accounts.findById(id);
         return BankAccountView.from(account, customers.findCustomerById(account.getCustomerId()));
     }
 
     @GetMapping("/customer/{customerId}")
-    public List<BankAccount> findByCustomer(@PathVariable Long customerId) {
+    public List<BankAccount> findByCustomer(@PathVariable("customerId") Long customerId) {
         return accounts.findByCustomerId(customerId);
     }
 
