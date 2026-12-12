@@ -1,30 +1,67 @@
 # Projet de synthèse — GLSID
 
-Application de gestion de clients et de comptes bancaires composée de microservices Spring Cloud, d’un agent Spring AI avec des outils MCP et d’interfaces web et messagerie.
+Application de gestion de clients et de comptes bancaires bâtie autour de microservices Spring Cloud, d’un agent Spring AI et de plusieurs interfaces.
 
 ## Dépôt GitHub
 
-Le dépôt privé de travail est disponible à l’adresse <https://github.com/yassinelalaoui/systemes-distribues-projet-agentic-ai-mcp>.
+Le dépôt privé est accessible à l’adresse <https://github.com/yassinelalaoui/systemes-distribues-projet-agentic-ai-mcp>.
 
-## Architecture suivie
+## Architecture et ports
 
-- `customer-service` : API clients, persistance H2/JPA et serveur MCP Streamable HTTP.
-- `ebank-service` : API comptes, appel OpenFeign au service clients et serveur MCP.
-- `discovery-service` : registre Eureka.
-- `config-server` : configuration externe centralisée.
-- `gateway` : accès REST routé vers les services enregistrés.
-- `ebankbot` : chatbot Spring AI, mémoire conversationnelle et client MCP.
-- `frontend/` : interface Angular pour les clients, les comptes et le chat.
-- `integrations/` : adaptateurs Telegram et Discord configurés par variables d’environnement.
+| Module | Rôle | Port |
+| --- | --- | ---: |
+| `discovery-service` | Registre de services Eureka | 8761 |
+| `config-server` | Configuration native partagée | 8888 |
+| `customer-service` | API clients, base H2 et serveur MCP | 8056 |
+| `ebank-service` | API comptes, OpenFeign vers Customer et serveur MCP | 8057 |
+| `gateway` | Passerelle REST vers les services découverts | 9999 |
+| `ebankbot` | Agent Spring AI, client MCP et adaptateurs Telegram/Discord | 8058 |
+| `frontend/` | Interface Angular | 4200 |
 
-Les microservices utilisent Java 21 et Spring Boot 3.5.10, comme dans les démonstrations. Spring Cloud 2025.0.x est la ligne compatible avec Spring Boot 3.5.x. Le chatbot suivra Spring AI 1.1.2, indiqué dans la transcription.
+Java 21, Spring Boot 3.5.10, Spring Cloud 2025.0.3 et Spring AI 1.1.2 sont utilisés. Les comptes ont un identifiant UUID et une date de création générés côté service.
 
-## Démarrage prévu
+## Démarrer le projet
 
-Chaque service pourra être lancé indépendamment avec Maven. L’ordre local de démarrage est Discovery, Config, Customer, EBank, chatbot puis Gateway. Les ports applicatifs des modules métier et de la passerelle seront alignés sur les démonstrations et documentés dans `docs/`.
+Depuis ce dossier, construire les services :
 
-La clé du fournisseur IA, les jetons de bot et les autres secrets doivent être fournis localement par variables d’environnement. Aucun secret réel ne doit être ajouté à Git.
+```powershell
+mvn -DskipTests package
+```
 
-## État du travail
+Dans des terminaux séparés, lancer les services dans cet ordre : Discovery, Config, Customer, EBank, Gateway, puis le chatbot. Laisser chaque service finir son démarrage avant de lancer le suivant. Par exemple :
 
-Les six modules Maven compilent avec `mvn -DskipTests package`. Les services Customer et EBank contiennent les premières APIs REST/JPA et EBank communique avec Customer par OpenFeign. Le registre Eureka, le Config Server et la Gateway sont configurés. Les fonctions métier sont maintenant exposées en MCP Streamable HTTP; l’agent utilise le client MCP, une mémoire conversationnelle et un prompt système. Le travail continue avec la partie Angular, les connecteurs de messagerie et la validation des parcours.
+```powershell
+mvn -pl discovery-service spring-boot:run
+```
+
+Remplacer `discovery-service` par `config-server`, `customer-service`, `ebank-service`, `gateway` ou `ebankbot` dans chaque terminal. Les outils de messagerie sont facultatifs. Les secrets se configurent au moyen des variables d’environnement décrites dans `.env.example`; aucun secret réel n’est stocké dans le dépôt.
+
+Pour l’interface web :
+
+```powershell
+cd frontend
+npm ci
+npm start
+```
+
+## Parcours de vérification
+
+- Eureka : <http://localhost:8761>
+- Swagger Customer : <http://localhost:8056/swagger-ui.html>
+- Swagger EBank : <http://localhost:8057/swagger-ui.html>
+- Clients via Gateway : `GET http://localhost:9999/customer-service/customers`
+- Comptes via Gateway : `GET http://localhost:9999/ebank-service/accounts`
+- Comptes d’un client : `GET http://localhost:9999/ebank-service/accounts/customer/1`
+- Config Server : `GET http://localhost:8888/ebank-service/default`
+- MCP Customer et EBank : `http://localhost:8056/mcp` et `http://localhost:8057/mcp`
+- Chat simple et réponse en flux : `GET http://localhost:8058/chat?query=...` et `GET http://localhost:8058/chat/stream?query=...`
+
+Les services Customer et EBank exposent aussi leur console H2 sur `/h2-console`. Les bases sont en mémoire et repartent des données de démonstration à chaque redémarrage.
+
+## Configuration du chatbot
+
+Le chatbot demande `OPENAI_API_KEY`. Le nom du modèle est configurable via `OPENAI_MODEL` (par défaut `gpt-4o-mini`). Pour activer les intégrations, définir `TELEGRAM_BOT_ENABLED=true` et `TELEGRAM_BOT_TOKEN`, ou `DISCORD_BOT_ENABLED=true` et `DISCORD_BOT_TOKEN`. Ces identifiants ne doivent pas être copiés dans les fichiers du projet ni dans GitHub.
+
+## Validation actuelle
+
+Le projet Maven contient six modules Spring Boot et le frontend Angular. Les modules Java et le build Angular ont compilé. Une validation intégrée vérifie les endpoints REST directs, le routage Gateway, les données initiales, Eureka, Config Server, OpenFeign et les outils MCP. L’appel du modèle OpenAI ne peut être validé sans la clé fournie par l’utilisateur.
