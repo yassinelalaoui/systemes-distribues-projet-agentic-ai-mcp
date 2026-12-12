@@ -1,32 +1,30 @@
-# Projet de synthèse — Spring Cloud et Agentic AI
+# Projet de synthèse — GLSID
 
-Projet de microservices de gestion de clients et de comptes bancaires, complété par un agent conversationnel Spring AI exposant les fonctions métier via MCP.
+Application de gestion de clients et de comptes bancaires composée de microservices Spring Cloud, d’un agent Spring AI avec des outils MCP et d’interfaces web et messagerie.
 
-## Périmètre prévu
+## Dépôt GitHub
 
-- **Partie 1 — services métier et plateforme :** Customer Service, EBank Service, communication OpenFeign, Discovery Service, Config Service et Spring Cloud Gateway; essais REST avec Postman et documentation Swagger/OpenAPI.
-- **Partie 2 — agent et MCP :** agent EBank Chatbot basé sur Spring AI, outils MCP pour les opérations métier, interface Angular et essais par client REST, Telegram et Discord.
-- Le détail d’implémentation sera ajusté après lecture des trois démonstrations vidéo et validation des versions compatibles.
+Le dépôt privé de travail est disponible à l’adresse <https://github.com/yassinelalaoui/systemes-distribues-projet-agentic-ai-mcp>.
 
-## Arborescence de travail
+## Architecture suivie
 
-```text
-backend/       services Spring Boot et plateforme Spring Cloud
-frontend/      client Angular
-integrations/  clients Telegram/Discord et configuration de bot
-infra/         lancement local et orchestration, si requis par les démonstrations
-docs/          architecture et consignes d’exécution
-```
+- `customer-service` : API clients, persistance H2/JPA et serveur MCP Streamable HTTP.
+- `ebank-service` : API comptes, appel OpenFeign au service clients et serveur MCP.
+- `discovery-service` : registre Eureka.
+- `config-server` : configuration externe centralisée.
+- `gateway` : accès REST routé vers les services enregistrés.
+- `ebankbot` : chatbot Spring AI, mémoire conversationnelle et client MCP.
+- `frontend/` : interface Angular pour les clients, les comptes et le chat.
+- `integrations/` : adaptateurs Telegram et Discord configurés par variables d’environnement.
 
-## Prérequis initiaux
+Les microservices utilisent Java 21 et Spring Boot 3.5.10, comme dans les démonstrations. Spring Cloud 2025.0.x est la ligne compatible avec Spring Boot 3.5.x. Le chatbot suivra Spring AI 1.1.2, indiqué dans la transcription.
 
-- Java 21 et Maven
-- Node.js et npm pour Angular
-- Docker uniquement si les démonstrations retiennent des services conteneurisés
-- Accès à un fournisseur LLM configuré localement pour le chatbot
+## Démarrage prévu
 
-Les versions et commandes exactes seront précisées après l’analyse des consignes vidéo. Ne place aucune clé API dans les sources ni dans Git; les secrets devront être fournis par variables d’environnement locales.
+Chaque service pourra être lancé indépendamment avec Maven. L’ordre local de démarrage est Discovery, Config, Customer, EBank, chatbot puis Gateway. Les ports applicatifs des modules métier et de la passerelle seront alignés sur les démonstrations et documentés dans `docs/`.
 
-## État
+La clé du fournisseur IA, les jetons de bot et les autres secrets doivent être fournis localement par variables d’environnement. Aucun secret réel ne doit être ajouté à Git.
 
-Le dépôt local est en cours de préparation. Aucun service métier n’est encore déclaré terminé.
+## État du travail
+
+Le dépôt distant est initialisé et le premier commit de cadrage est publié. Le développement suit les trois transcriptions fournies et la consigne PDF; les fonctionnalités et leur validation seront décrites ici au fur et à mesure.
