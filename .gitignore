@@ -1,0 +1,28 @@
+# Java / Maven
+**/target/
+.mvn-cache/
+**/.maven-cache/
+
+# Angular / Node
+**/node_modules/
+**/dist/
+**/.angular/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+**/*credentials*.json
+**/*secret*.local*
+
+# IDE and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Source material and temporary review artifacts
+transcripts/
+pdf-review/
+*.log
